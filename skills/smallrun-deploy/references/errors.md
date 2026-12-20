@@ -1,0 +1,47 @@
+# Errors and warnings
+
+Every error has a stable `code`, a `message` and a `next_action`. With
+`--json` the command prints `{"error": {"code", "message", "next_action"}}`
+and exits 1. Tell the user the message and do what `next_action` says,
+unless it costs money, deletes something or changes who can open an app:
+those need the user's yes first.
+
+## Errors
+
+| Code | Meaning | What to do |
+|---|---|---|
+| `unauthorized` | No saved token and no `SMALLRUN_TOKEN`. | Sign up or sign in: [accounts.md](accounts.md). |
+| `claim_required` | Unclaimed account: one size-1 app, no slot purchases. | Send the claim link (`smallrun claim --json`), retry after the user says they signed in. |
+| `billing_required` | Trial over or payment due. | Tell the user, give the link in `next_action` and the date `apps_delete_at` from `smallrun limits --json`. Retry after they say it is done. |
+| `no_app_slot` | All app slots are used. | The user adds a slot (it costs money), deletes an app they no longer need, or lowers an app's size. Do none of these without their yes. |
+| `no_payment_method` | Buying a slot with no card. | Give the link in `next_action`; buy again only after they confirm. |
+| `app_limit` | The account reached its app maximum. | Tell the user. |
+| `invalid_app_name` | Not lowercase letters, digits and hyphens, or over 63 characters. | Fix `name:` or the folder name. |
+| `app_name_already_taken` | Another account has this name. | Set another `name:` in `smallrun.yaml`. |
+| `invalid_manifest` | A field or value in `smallrun.yaml` is not allowed. | Fix the field the message names. |
+| `source_too_large` | Over 100 MB compressed. | Exclude build output and data with `.smallrunignore`. |
+| `runtime_not_available` | That language version is not offered. | Change `runtime:` or the version file. |
+| `app_stopped` | The app was stopped during the build, or a rollback of a stopped app. | `smallrun start`. |
+| `deploy_timeout` | Not finished in 30 minutes. | `smallrun status --json`; do not redeploy meanwhile. |
+| `disk_too_full` | A smaller size does not fit the files. | Keep the size; tell the user. |
+
+A build or start failure also returns `deployment.failed_phase`,
+`failure_code`, `failure_message` and the last `logs` lines. Fix the
+source and deploy again. If detection picked the wrong commands, set
+`build:` and `start:`.
+
+## Sign-in states
+
+`authorization_pending` (the person has not finished; ask and rerun) and
+`expired_token` (rerun to get a new link and code).
+
+## Warnings on a successful deploy
+
+Tell the user each one:
+
+- `database_at_size_1`: the app and its database share 256 MB. Offer size
+  2 (two app slots).
+- `schedule_not_supported`: a cron or scheduled task was found and will not
+  run. Name it.
+- `workers_paused_by_sleep`: background workers run only while the app is
+  awake.

@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works best with a shell and internet access (the smallrun CLI). Agents without a shell can use the SmallRun MCP server at https://api.smallrun.app/mcp instead.
 metadata:
   author: smallrun
-  version: "0.1.0"
+  version: "0.1.1"
   homepage: https://www.smallrun.app
 ---
 
@@ -100,7 +100,9 @@ Also tell them first, when it applies:
   team's data): a new app is **public**. Recommend making it private after
   the deploy. Change it only if they say yes (step 6).
 - **An app with a database:** SmallRun recommends size 2, which uses two
-  app slots. Ask which size they want.
+  app slots. The free trial has one, so there do not ask: deploy at size 1
+  and say that size 2 is recommended with a subscription. On an account
+  with a subscription, ask which size they want.
 
 Everything in the folder is uploaded except `.git` and what `.gitignore`
 lists; `.env` is uploaded even if `.gitignore` lists it. Exclude more with a
@@ -140,6 +142,7 @@ minutes) and exits 1 on any error.
 | Undo the last deploy | `smallrun rollback` (`--to <id>`); data is not reverted | No |
 | Restore data | `smallrun backups`, `smallrun backups restore <id> --yes` | Yes, always |
 | More memory, CPU or disk | `smallrun size <1-8>`; restarts the app, one slot per size | Yes |
+| Their own address for the app | `smallrun domains add <hostname>`; give them the two DNS records it prints. One per app, free | Yes |
 | Stop or start | `smallrun stop`, `smallrun start` | Stop: yes |
 | Delete | `smallrun delete --force`; data is gone at once | Yes, name the app |
 | More app slots | `smallrun slots add <n> --yes` charges money | The user decides |

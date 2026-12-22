@@ -76,11 +76,12 @@
   DNS. Everything else is refused: send email through a provider's HTTP
   API, not SMTP; use the app's own `database:`, not one elsewhere.
 - At most 30 new connections a second and 1024 open: reuse connections.
-- Apps cannot reach each other over a private network, and there are no
-  custom domains (only `<name>.smallrun.org`).
+- Apps cannot reach each other over a private network.
+- An app is served at `https://<name>.smallrun.org`, and also at one custom
+  domain if its owner adds one (`smallrun domains add <hostname>`).
 
 ## Not supported
 
 TCP or UDP endpoints, shell access, Dockerfiles or container images,
-cron, more than one database per app, replicas, autoscaling, custom
-domains, link-only sharing.
+cron, more than one database per app, replicas, autoscaling, more than one
+custom domain per app, wildcard hostnames, link-only sharing.

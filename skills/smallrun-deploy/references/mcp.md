@@ -41,5 +41,5 @@ conversation or the project.
 | Secrets | `list_secrets`, `unset_secret` | Values are set by the user in the console |
 | Account | `whoami`, `limits`, `app_slots` | No |
 
-No tool takes a secret's value or buys app slots: the account's owner does
-those in the SmallRun console.
+No tool takes a secret's value, buys app slots or adds a custom domain: the
+account's owner does those in the SmallRun console.

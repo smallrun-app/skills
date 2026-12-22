@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1
+
+- An app can have one custom domain (`smallrun domains`).
+- In the free trial an app with a database deploys at size 1, with no
+  question about the size.
+- `no_payment_method` is removed: it no longer occurs.
+
 ## 0.1.0
 
 - First release: the `smallrun-deploy` skill. It installs the `smallrun`

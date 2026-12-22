@@ -13,8 +13,7 @@ those need the user's yes first.
 | `unauthorized` | No saved token and no `SMALLRUN_TOKEN`. | Sign up or sign in: [accounts.md](accounts.md). |
 | `claim_required` | Unclaimed account: one size-1 app, no slot purchases. | Send the claim link (`smallrun claim --json`), retry after the user says they signed in. |
 | `billing_required` | Trial over or payment due. | Tell the user, give the link in `next_action` and the date `apps_delete_at` from `smallrun limits --json`. Retry after they say it is done. |
-| `no_app_slot` | All app slots are used. | The user adds a slot (it costs money), deletes an app they no longer need, or lowers an app's size. Do none of these without their yes. |
-| `no_payment_method` | Buying a slot with no card. | Give the link in `next_action`; buy again only after they confirm. |
+| `no_app_slot` | All app slots are used. | In the free trial, give the user the link to subscribe from `next_action`. With a subscription, the user adds a slot (it costs money), deletes an app they no longer need, or lowers an app's size. Do none of these without their yes. |
 | `app_limit` | The account reached its app maximum. | Tell the user. |
 | `invalid_app_name` | Not lowercase letters, digits and hyphens, or over 63 characters. | Fix `name:` or the folder name. |
 | `app_name_already_taken` | Another account has this name. | Set another `name:` in `smallrun.yaml`. |
@@ -39,8 +38,9 @@ source and deploy again. If detection picked the wrong commands, set
 
 Tell the user each one:
 
-- `database_at_size_1`: the app and its database share 256 MB. Offer size
-  2 (two app slots).
+- `database_at_size_1`: the app and its database share 256 MB. Say that
+  size 2 is recommended. It uses two app slots, so it needs a subscription:
+  in the free trial, leave the app at size 1.
 - `schedule_not_supported`: a cron or scheduled task was found and will not
   run. Name it.
 - `workers_paused_by_sleep`: background workers run only while the app is

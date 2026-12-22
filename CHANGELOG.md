@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- Deploys from a GitHub repository, and the "Deploy to SmallRun" button.
+
 ## 0.1.1
 
 - An app can have one custom domain (`smallrun domains`).

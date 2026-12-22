@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works best with a shell and internet access (the smallrun CLI). Agents without a shell can use the SmallRun MCP server at https://api.smallrun.app/mcp instead.
 metadata:
   author: smallrun
-  version: "0.1.1"
+  version: "0.1.2"
   homepage: https://www.smallrun.app
 ---
 
@@ -143,6 +143,8 @@ minutes) and exits 1 on any error.
 | Restore data | `smallrun backups`, `smallrun backups restore <id> --yes` | Yes, always |
 | More memory, CPU or disk | `smallrun size <1-8>`; restarts the app, one slot per size | Yes |
 | Their own address for the app | `smallrun domains add <hostname>`; give them the two DNS records it prints. One per app, free | Yes |
+| Deploy from GitHub, or on every push, release or tag | The user sets it up in the console: New app, or the app's Settings, Repository | They do it |
+| A "Deploy to SmallRun" button | Add the code in [references/github.md](references/github.md) to the README | No |
 | Stop or start | `smallrun stop`, `smallrun start` | Stop: yes |
 | Delete | `smallrun delete --force`; data is gone at once | Yes, name the app |
 | More app slots | `smallrun slots add <n> --yes` charges money | The user decides |

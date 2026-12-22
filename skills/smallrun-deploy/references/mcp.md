@@ -42,4 +42,5 @@ conversation or the project.
 | Account | `whoami`, `limits`, `app_slots` | No |
 
 No tool takes a secret's value, buys app slots or adds a custom domain: the
-account's owner does those in the SmallRun console.
+account's owner does those in the SmallRun console. Deploys from a GitHub
+repository are set up there too: [github.md](github.md).

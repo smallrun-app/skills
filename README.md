@@ -104,6 +104,7 @@ skills/smallrun-deploy/
     ├── app-rules.md         # identity headers, data, network, limits
     ├── manifest.md          # smallrun.yaml fields and secrets
     ├── errors.md            # error codes and what to do
+    ├── github.md            # deploys from GitHub, and the button
     └── mcp.md               # the same job through the MCP server
 ```
 

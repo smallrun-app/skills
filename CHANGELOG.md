@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.7
+
+- The skill is shorter and says each rule once: one table of what needs the
+  user's yes, one of who gets in to an app. No rule changed.
+- What a claim does after the trial ended: the app starts again, with no
+  payment and no deploy.
+- The runtime lines `dotnet@11`, `go@1.27` and `elixir@1.20` (Phoenix).
+
 ## 0.1.6
 
 - With the MCP server, a private app is created private: `deploy` takes

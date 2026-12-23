@@ -11,7 +11,7 @@ Unknown fields fail the deploy with `invalid_manifest`.
 | Field | Example | Notes |
 |---|---|---|
 | `name` | `leave-tracker` | Lowercase letters, digits, hyphens; up to 63. Default: folder name. The app's address is `<name>.smallrun.org`. |
-| `runtime` | `node@22`, `python@3.12`, `php@8.4`, `dotnet@9`, `go`, `rust` | Default: detected from the source. |
+| `runtime` | `node@22`, `python@3.12`, `php@8.4`, `dotnet@11`, `go@1.27`, `rust`, `elixir@1.20` | Default: detected from the source. |
 | `build` | `npm run build` | Overrides detection. |
 | `start` | `node server.js` | The web process. Turns static-site mode off. |
 | `workers` | `mailer: php artisan queue:work` | Extra background processes, same microVM. |

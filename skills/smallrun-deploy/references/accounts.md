@@ -67,6 +67,10 @@ whenever `whoami` shows `account.unclaimed: true` or a command fails with
 - A person who already has a SmallRun account cannot claim another
   (`identity_taken`), and the two are not merged: see
   [below](#the-person-already-has-an-account).
+- The claim alone starts the trial again, once, and the app the trial's end
+  stopped: no payment, no deploy, no `smallrun start`. An account that is
+  already claimed must subscribe in the console instead; then run
+  `smallrun start`.
 - Until the claim nobody can sign in as the owner: on a private app only
   invited people get in, and `smallrun protection company` fails with
   `no_company_domain`. For an app for coworkers only:
@@ -107,7 +111,7 @@ The code lasts 10 minutes.
 
 1. Send the `url` alone, with one sentence saying a code follows. End your
    turn.
-2. When the user says they opened it, send the `agent_code` alone. End
+2. When the user says they are signed in, send the `agent_code` alone. End
    your turn.
 3. When they say they entered it, run `smallrun login --device --json`
    again. It waits up to 10 minutes and saves the token.

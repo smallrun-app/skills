@@ -3,17 +3,17 @@
 Every error has a stable `code`, a `message` and a `next_action`. With
 `--json` the command prints `{"error": {"code", "message", "next_action"}}`
 and exits 1. Tell the user the message and do what `next_action` says,
-unless it costs money, deletes something or changes who can open an app:
-those need the user's yes first.
+unless it is in the table "Ask the user first" of the skill: those need the
+user's yes first.
 
 ## Errors
 
 | Code | Meaning | What to do |
 |---|---|---|
 | `unauthorized` | No saved token and no `SMALLRUN_TOKEN`. | Sign up or sign in: [accounts.md](accounts.md). |
-| `claim_required` | Unclaimed account: one size-1 app, no slot purchases. | Send the claim link (`smallrun claim --json`), retry after the user says they signed in. |
+| `claim_required` | Unclaimed account: one size-1 app, no slot purchases. | Send the claim link (`smallrun claim --json`), not a link to pay. A second app or a larger size also needs a subscription after the claim. Then run the command again. |
 | `billing_required` | Trial over or payment due. | On an unclaimed account, send the claim link, not a link to pay. Otherwise tell the user, give the link in `next_action` and the date `apps_delete_at` from `smallrun limits --json`. Retry after they say it is done. |
-| `no_app_slot` | All app slots are used. | In the free trial, give the user the link to subscribe from `next_action`. With a subscription, the user adds a slot (it costs money), deletes an app they no longer need, or lowers an app's size. Do none of these without their yes. |
+| `no_app_slot` | All app slots are used. | In the free trial, give the user the link to subscribe from `next_action`. With a subscription, tell the price in `next_action` and ask. On a yes, run the command it names, then the failed command again. On a no, offer to delete an app or to lower a size. |
 | `app_limit` | The account reached its app maximum. | Tell the user. |
 | `visibility_differs` | `--visibility` is not what the existing app has; a deploy does not change it. | Deploy without the flag. Run `smallrun visibility` only if the user wants the change. |
 | `invalid_app_name` | Not lowercase letters, digits and hyphens, or over 63 characters. | Fix `name:` or the folder name. |
@@ -37,8 +37,10 @@ source and deploy again. If detection picked the wrong commands, set
 
 ## Warnings on a successful deploy
 
-Tell the user each one:
+A warning does not stop the deploy. Tell the user each one:
 
+- `shadowed_paths` in the answer: the app changed those files at run time and
+  still sees its own copies, not the new ones. Say which files.
 - `database_at_size_1`: the app and its database share 256 MB. Say that
   size 2 is recommended. It uses two app slots, so it needs a subscription:
   in the free trial, leave the app at size 1.
@@ -48,7 +50,7 @@ Tell the user each one:
   awake.
 - `env_file_deployed`: the source had a `.env` file and the app has it now.
   Offer to move its values to secrets and to list `.env` in
-  `.smallrunignore`. The deploy is not stopped.
+  `.smallrunignore`.
 - `dockerfile_ignored`: the source has a Dockerfile, and SmallRun does not use
   it. If the app needs something from it, set `build:` and `start:`.
 - `django_allowed_hosts`, `django_static_files`: a Django setting is missing.

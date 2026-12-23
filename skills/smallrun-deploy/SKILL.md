@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works best with a shell and internet access (the smallrun CLI). Agents without a shell can use the SmallRun MCP server at https://api.smallrun.app/mcp instead.
 metadata:
   author: smallrun
-  version: "0.1.4"
+  version: "0.1.5"
   homepage: https://www.smallrun.app
 ---
 
@@ -108,15 +108,16 @@ in the same step, unless one of these applies:
   answer** before you deploy. If they say yes, make the first deploy
   `smallrun deploy --visibility private --json`: the app is then never
   public. On an unclaimed account, tell the user that they can open it once
-  they have claimed the account (step 6). A CLI that does not know the flag is old: run the install
-  line of step 1 again.
+  they have claimed the account (step 6). A CLI that does not know the flag
+  is old: run the install line of step 1 again.
 - **An app with a database:** SmallRun recommends size 2, which uses two
   app slots. The free trial has one, so there do not ask: deploy at size 1
   and say that size 2 is recommended with a subscription. On an account
   with a subscription, ask which size they want.
 
 Everything in the folder is uploaded except `.git` and what `.gitignore`
-lists; `.env` is uploaded even if `.gitignore` lists it. Exclude more with a
+lists; `.env` is uploaded even if `.gitignore` lists it, and the deploy
+then warns with `env_file_deployed`. Exclude more with a
 `.smallrunignore` file. The limit is 100 MB compressed.
 
 ## 5. Deploy
@@ -138,7 +139,7 @@ minutes) and exits 1 on any error.
 - **Success:** give the user `deployment.url`. Tell them each item of
   `deployment.warnings` (`schedule_not_supported`,
   `workers_paused_by_sleep`, `database_at_size_1`, `django_allowed_hosts`,
-  `django_static_files`) in plain words. If `deployment.shadowed_paths` is
+  `django_static_files`, `env_file_deployed`) in plain words. If `deployment.shadowed_paths` is
   not empty, tell them the app still sees its own copies of those files.
 - **Failure:** the output has `error.code`, `error.message`,
   `error.next_action`, the failed phase and the last log lines. Fix the

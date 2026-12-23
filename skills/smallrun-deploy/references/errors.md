@@ -46,5 +46,8 @@ Tell the user each one:
   run. Name it.
 - `workers_paused_by_sleep`: background workers run only while the app is
   awake.
+- `env_file_deployed`: the source had a `.env` file and the app has it now.
+  Offer to move its values to secrets and to list `.env` in
+  `.smallrunignore`. The deploy is not stopped.
 - `django_allowed_hosts`, `django_static_files`: a Django setting is missing.
   The warning's text says which; fix it and deploy again.

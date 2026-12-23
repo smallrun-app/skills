@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.5
+
+- The warning `env_file_deployed`: the source had a `.env` file.
+
 ## 0.1.4
 
 - A team app the user wants private is created private, with

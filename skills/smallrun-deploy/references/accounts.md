@@ -14,6 +14,7 @@ command, wait, then run the same command again.
 | Situation | Command |
 |---|---|
 | `smallrun whoami --json` succeeds, or `SMALLRUN_TOKEN` is set | Signed in already. Do nothing. |
+| SmallRun MCP tools are connected and `whoami` returns an account | `smallrun login --device --json`, to that account |
 | No account on this machine, and the user did not mention one | `smallrun signup --json` |
 | The user already has a SmallRun account | `smallrun login --device --json` |
 | The user wants the account under their own email address | `smallrun signup --email <address> --json` |
@@ -22,13 +23,13 @@ command, wait, then run the same command again.
 
 ## Signup (no person needed)
 
-Before you run it, tell the user (take the current price from
-`smallrun docs limits` first; do not quote it from memory):
+Before you run it, tell the user (take the current price and trial length
+from `smallrun docs limits` first; do not quote them from memory):
 
 > I'm opening a SmallRun account for you; it gets this machine's name. No
 > card, and nothing is charged. The first deploy starts a free trial of
-> three hours for one app. Open the claim link I send you and sign in to
-> make the account yours: that starts the three hours again for you. If
+> <trial length> for one app. Open the claim link I send you and sign in to
+> make the account yours: that starts the trial again for you. If
 > nobody claims it before the trial ends, the app stops, and it is deleted
 > with its data 7 days later. To keep the app after the trial you
 > subscribe: <price> per month for each app slot.
@@ -53,12 +54,21 @@ The link lasts 7 days. Send it with:
 
 > Open this link and sign in to SmallRun with Google or GitHub, or with an
 > email address and a password, to keep the account and the app. Your free
-> trial of three hours starts again then. If the app has stopped by that
+> trial starts again then, at its full length. If the app has stopped by that
 > time, signing in starts it again; after 7 days it is deleted.
 
 Send the claim link right after the first successful deploy, and again
 whenever `whoami` shows `account.unclaimed: true` or a command fails with
 `claim_required`.
+
+- A person who already has a SmallRun account cannot claim another
+  (`identity_taken`), and the two are not merged. Sign in to theirs with
+  `smallrun login --device --json` and deploy there.
+- Until the claim nobody can sign in as the owner: on a private app only
+  invited people get in, and `smallrun protection company` fails with
+  `no_company_domain`. For an app for coworkers only: deploy,
+  `smallrun visibility private`, have the user claim the account with their
+  Google Workspace account, then `smallrun protection company`.
 
 ## Sign in to an existing account (device flow)
 

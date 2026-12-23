@@ -11,7 +11,10 @@ The app rules in [app-rules.md](app-rules.md) and the manifest in
 
 1. Write every file of the app.
 2. Tell the user what is sent: "the app's files, to SmallRun, to build and
-   run it".
+   run it". For a team or internal app without its own login, also say that
+   a new app is public, recommend making it private, and wait for the
+   answer. If they say yes, call `set_visibility` right after the first
+   deploy.
 3. Call `deploy` with `app` (the name) and every file in `files`. Binary
    files go with `encoding: base64`. Each deploy replaces all files, so
    always send the whole app.
@@ -27,7 +30,7 @@ conversation or the project.
 
 | Task | Tool | Ask first? |
 |---|---|---|
-| Deploy | `deploy`, then `deployment` | No |
+| Deploy | `deploy`, then `deployment` | Only before the first deploy of a team app (above) |
 | One app, all apps | `app_status`, `list_apps` | No |
 | Logs | `logs` | No |
 | Previous version | `rollback` | No |
@@ -35,7 +38,7 @@ conversation or the project.
 | Stop, start | `stop_app`, `start_app` | Stop: yes |
 | Delete | `delete_app` with `confirm: true` | Yes, name the app |
 | Public or private | `set_visibility` | Yes |
-| Protection | `set_protection` (signs everyone out) | Yes |
+| Protection | `set_protection` (private apps only; signs everyone out) | Yes |
 | Size | `set_size` (restarts, one slot per size) | Yes |
 | People | `list_app_members`, `share`, `unshare` | Share: yes |
 | Secrets | `list_secrets`, `unset_secret` | Values are set by the user in the console |

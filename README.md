@@ -42,11 +42,11 @@ cp -r skills/skills/smallrun-deploy ~/.claude/skills/
 ```
 
 For the SmallRun MCP server as well, install the
-[SmallRun plugin](https://github.com/smallrun-app/claude-plugins):
+[SmallRun plugin](https://github.com/smallrun-app/claude-plugins) from
+Claude's plugin directory:
 
 ```bash
-claude plugin marketplace add smallrun-app/claude-plugins
-claude plugin install smallrun@smallrun
+claude plugin install smallrun@anthropic-plugin-directory
 ```
 
 ### Codex
@@ -90,7 +90,7 @@ In a project folder, ask your agent:
 
 The agent tells you what it sends, opens an account if needed, deploys,
 and gives you the address and a claim link. The first deploy runs one app
-free for three hours with no card; see
+free for 24 hours with no card; see
 [pricing](https://www.smallrun.app/pricing/) for what comes after.
 
 ## What is in the skill

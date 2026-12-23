@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works best with a shell and internet access (the smallrun CLI). Agents without a shell can use the SmallRun MCP server at https://api.smallrun.app/mcp instead.
 metadata:
   author: smallrun
-  version: "0.1.2"
+  version: "0.1.3"
   homepage: https://www.smallrun.app
 ---
 
@@ -13,7 +13,10 @@ metadata:
 
 SmallRun runs small server apps that agents write, each at
 `https://<app>.smallrun.org`. It builds the app from its source, keeps every
-file the app writes, and signs visitors in before a request reaches the app.
+file the app writes, and can sign visitors in before a request reaches the app.
+
+On a private app it signs in every visitor; a new app is public, and there a
+visitor who has not signed in is anonymous.
 
 You can do the whole job yourself, including opening an account, without
 asking the user for an email address or a password.
@@ -24,6 +27,10 @@ asking the user for an email address or a password.
   below.
 - **You have SmallRun MCP tools (`deploy`, `deployment`, `app_status`...)
   but no shell:** read [references/mcp.md](references/mcp.md) and use them.
+- **You have both:** call the `whoami` tool. If it returns an account, use
+  that account. When the CLI fits better (many files, images), sign it in to
+  the same account with `smallrun login --device --json`. Never run
+  `smallrun signup` then: it opens a second account.
 - The CLI carries the current docs: `smallrun docs <page>`
   (`agents`, `deploy`, `cli`, `manifest`, `identity`, `data`, `limits`,
   `all`, `schema`). When this skill and `smallrun docs` disagree, the docs
@@ -50,9 +57,10 @@ smallrun whoami --json
 
 - It succeeds, or `SMALLRUN_TOKEN` is set: you are signed in. If
   `account.unclaimed` is true, remind the user to claim it (step 6).
-- It fails with `unauthorized`: there is no account on this machine. Ask
-  nothing. Open one as [references/accounts.md](references/accounts.md)
-  says: tell the user the signup notice and run `smallrun signup --json` in
+- It fails with `unauthorized`: there is no account on this machine. If
+  SmallRun MCP tools are connected to an account, sign in to that one (see
+  "Pick the route"). Otherwise ask nothing. Open one as
+  [references/accounts.md](references/accounts.md) says: tell the user the signup notice and run `smallrun signup --json` in
   the same step. If the user says they already have a SmallRun account, use
   `smallrun login --device --json` from that file instead.
 
@@ -92,13 +100,13 @@ your machine with `smallrun dev` to see it with your own identity headers.
 
 Tell the user, as a statement and not a question, what is sent:
 "the source in this folder, to SmallRun, to build and run it". Then deploy
-in the same step.
-
-Also tell them first, when it applies:
+in the same step, unless one of these applies:
 
 - **A team or internal app without its own login** (anything with the
-  team's data): a new app is **public**. Recommend making it private after
-  the deploy. Change it only if they say yes (step 6).
+  team's data): this one is a question. Say that a new app is **public**
+  from the moment it runs, recommend making it private, and **wait for the
+  answer** before you deploy. If they say yes, run
+  `smallrun visibility private` right after the first deploy (step 6).
 - **An app with a database:** SmallRun recommends size 2, which uses two
   app slots. The free trial has one, so there do not ask: deploy at size 1
   and say that size 2 is recommended with a subscription. On an account
@@ -110,7 +118,8 @@ lists; `.env` is uploaded even if `.gitignore` lists it. Exclude more with a
 
 ## 5. Deploy
 
-Run it from the app's folder (or pass `--app <name>` from anywhere):
+Run it from the app's folder. `deploy`, `init` and `dev` take no `--app`;
+the commands on an existing app do, and then run from anywhere:
 
 ```bash
 smallrun deploy --json
@@ -121,7 +130,9 @@ minutes) and exits 1 on any error.
 
 - **Success:** give the user `deployment.url`. Tell them each item of
   `deployment.warnings` (`schedule_not_supported`,
-  `workers_paused_by_sleep`, `database_at_size_1`) in plain words.
+  `workers_paused_by_sleep`, `database_at_size_1`, `django_allowed_hosts`,
+  `django_static_files`) in plain words. If `deployment.shadowed_paths` is
+  not empty, tell them the app still sees its own copies of those files.
 - **Failure:** the output has `error.code`, `error.message`,
   `error.next_action`, the failed phase and the last log lines. Fix the
   files and deploy again. `smallrun logs --tail 500` shows more. Codes and
@@ -134,7 +145,7 @@ minutes) and exits 1 on any error.
 | User wants | Command | Ask first? |
 |---|---|---|
 | Only invited people | `smallrun visibility private` | Yes |
-| Only coworkers on their Google Workspace domain | `smallrun protection company` (also `invited`, `company+invited`, `password`) | Yes |
+| Only coworkers on their Google Workspace domain | `smallrun visibility private`, then `smallrun protection company` (also `invited`, `company+invited`, `password`). Protection does nothing on a public app. On an unclaimed account `company` fails until the user claims it with a Google Workspace account | Yes |
 | Invite someone | `smallrun share <email>` (sends an email) | Yes |
 | See who has access | `smallrun access --json` | No |
 | Set a secret | the user runs `smallrun secrets set NAME` and types the value, or uses the console | They do it |
@@ -152,7 +163,7 @@ minutes) and exits 1 on any error.
 If the account is unclaimed, send the claim link from
 `smallrun claim --json` with the wording in
 [references/accounts.md](references/accounts.md#claim). Without a claim the
-app stops when the three-hour trial ends and is deleted 7 days later.
+app stops when the free trial ends and is deleted 7 days later.
 
 ## Never
 

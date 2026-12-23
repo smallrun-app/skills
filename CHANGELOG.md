@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.3
+
+- The free trial is 24 hours; the skill reads its length from the docs.
+- Before the first deploy of a team app without its own login, the agent
+  asks whether to make it private and waits for the answer.
+- `smallrun protection` is always given with `smallrun visibility private`.
+- An agent that also has SmallRun's MCP tools uses their account and does
+  not sign up a second one.
+- `smallrun deploy` takes no `--app`. The Laravel example has no `start`.
+- What an unclaimed account cannot do, when a secret can be set, and the
+  Django warnings.
+
 ## 0.1.2
 
 - Deploys from a GitHub repository, and the "Deploy to SmallRun" button.

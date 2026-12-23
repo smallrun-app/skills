@@ -38,8 +38,12 @@ manifest is part of the source.
 
 ## Secrets
 
-1. Refer to the secret by name in `env`, for example
-   `STRIPE_KEY: ${secrets.STRIPE_KEY}`.
+A secret can be set only once the app exists, so the app must be able to
+start without it the first time: deploy, then do the steps below.
+
+1. The app reads the secret as an environment variable of the same name. A
+   line in `env` is needed only for another name, for example
+   `STRIPE_API_KEY: ${secrets.STRIPE_KEY}`.
 2. Ask the user to set the value themselves, either in the SmallRun
    console on the app's Secrets page, or by running
    `smallrun secrets set STRIPE_KEY` in their terminal and typing the value
@@ -67,24 +71,22 @@ A Laravel app with its own variable names (the example from SmallRun's docs):
 
 ```yaml
 name: leave
-http:
-  port: 8080
-health:
-  path: /healthz
 runtime: php@8.4
-build: composer install --no-dev
-start: php artisan serve
-workers:
-  mailer: php artisan queue:work
 database: postgres
 cache: valkey
+workers:
+  mailer: php artisan queue:work
 env:
   APP_URL: ${app.url}
   DB_HOST: ${database.host}
   DB_PASSWORD: ${database.password}
   REDIS_HOST: ${cache.host}
   MAIL_KEY: ${secrets.MAIL_KEY}
+health:
+  path: /healthz
 ```
+
+Leave `start` out for PHP: SmallRun runs the web server itself.
 
 ## Errors from the manifest
 

@@ -12,7 +12,7 @@ those need the user's yes first.
 |---|---|---|
 | `unauthorized` | No saved token and no `SMALLRUN_TOKEN`. | Sign up or sign in: [accounts.md](accounts.md). |
 | `claim_required` | Unclaimed account: one size-1 app, no slot purchases. | Send the claim link (`smallrun claim --json`), retry after the user says they signed in. |
-| `billing_required` | Trial over or payment due. | Tell the user, give the link in `next_action` and the date `apps_delete_at` from `smallrun limits --json`. Retry after they say it is done. |
+| `billing_required` | Trial over or payment due. | On an unclaimed account, send the claim link, not a link to pay. Otherwise tell the user, give the link in `next_action` and the date `apps_delete_at` from `smallrun limits --json`. Retry after they say it is done. |
 | `no_app_slot` | All app slots are used. | In the free trial, give the user the link to subscribe from `next_action`. With a subscription, the user adds a slot (it costs money), deletes an app they no longer need, or lowers an app's size. Do none of these without their yes. |
 | `app_limit` | The account reached its app maximum. | Tell the user. |
 | `invalid_app_name` | Not lowercase letters, digits and hyphens, or over 63 characters. | Fix `name:` or the folder name. |
@@ -45,3 +45,5 @@ Tell the user each one:
   run. Name it.
 - `workers_paused_by_sleep`: background workers run only while the app is
   awake.
+- `django_allowed_hosts`, `django_static_files`: a Django setting is missing.
+  The warning's text says which; fix it and deploy again.

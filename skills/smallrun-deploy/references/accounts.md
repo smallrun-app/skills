@@ -50,25 +50,48 @@ Get the link any time, from any folder:
 smallrun claim --json
 ```
 
-The link lasts 7 days. Send it with:
+The link lasts 7 days from when it was made. Send it with this text, where the
+date is 7 days after `trial_ends_at` in `smallrun limits --json`
+(`apps_delete_at` gives it only once the trial has ended):
 
 > Open this link and sign in to SmallRun with Google or GitHub, or with an
 > email address and a password, to keep the account and the app. Your free
 > trial starts again then, at its full length. If the app has stopped by that
-> time, signing in starts it again; after 7 days it is deleted.
+> time, signing in starts it again. If nobody signs in by <date>, the app is
+> deleted with its data.
 
 Send the claim link right after the first successful deploy, and again
 whenever `whoami` shows `account.unclaimed: true` or a command fails with
 `claim_required`.
 
 - A person who already has a SmallRun account cannot claim another
-  (`identity_taken`), and the two are not merged. Sign in to theirs with
-  `smallrun login --device --json` and deploy there.
+  (`identity_taken`), and the two are not merged: see
+  [below](#the-person-already-has-an-account).
 - Until the claim nobody can sign in as the owner: on a private app only
   invited people get in, and `smallrun protection company` fails with
   `no_company_domain`. For an app for coworkers only:
   `smallrun deploy --visibility private --json`, have the user claim the account with their
   Google Workspace account, then `smallrun protection company`.
+
+## The person already has an account
+
+The claim link answered `identity_taken`. Either they claim the account with
+another sign-in, one that has no SmallRun account, or you deploy the app again
+in the account they have:
+
+1. Tell the user that this makes a new, empty app at a new address: what the
+   first app wrote, and its secrets, do not move. Ask them to check in the
+   console, under Billing, that their account has a free app slot, and wait
+   for their yes.
+2. Run `smallrun login --device --json` (next section). It replaces the saved
+   token, so from then on you cannot manage the first app or get its claim
+   link.
+3. Set another `name:` in `smallrun.yaml` and deploy. The first app keeps its
+   name (`app_name_already_taken`) until it is deleted, 7 days after its trial
+   ends; you do not have to delete it.
+
+If the user wants the same name, delete the first app before step 2, once they
+confirmed that it and its data go: `smallrun delete --force`.
 
 ## Sign in to an existing account (device flow)
 

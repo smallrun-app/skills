@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works best with a shell and internet access (the smallrun CLI). Agents without a shell can use the SmallRun MCP server at https://api.smallrun.app/mcp instead.
 metadata:
   author: smallrun
-  version: "0.1.5"
+  version: "0.1.6"
   homepage: https://www.smallrun.app
 ---
 
@@ -103,9 +103,10 @@ Tell the user, as a statement and not a question, what is sent:
 in the same step, unless one of these applies:
 
 - **A team or internal app without its own login** (anything with the
-  team's data): this one is a question. Say that a new app is **public**
-  from the moment it runs, recommend making it private, and **wait for the
-  answer** before you deploy. If they say yes, make the first deploy
+  team's data): this one is a question, unless the user already said who may
+  open it. Say that a new app is **public** from the moment it runs,
+  recommend making it private, and **wait for the answer** before you
+  deploy. If they want it private, make the first deploy
   `smallrun deploy --visibility private --json`: the app is then never
   public. On an unclaimed account, tell the user that they can open it once
   they have claimed the account (step 6). A CLI that does not know the flag
@@ -139,7 +140,7 @@ minutes) and exits 1 on any error.
 - **Success:** give the user `deployment.url`. Tell them each item of
   `deployment.warnings` (`schedule_not_supported`,
   `workers_paused_by_sleep`, `database_at_size_1`, `django_allowed_hosts`,
-  `django_static_files`, `env_file_deployed`) in plain words. If `deployment.shadowed_paths` is
+  `django_static_files`, `dockerfile_ignored`, `env_file_deployed`) in plain words. If `deployment.shadowed_paths` is
   not empty, tell them the app still sees its own copies of those files.
 - **Failure:** the output has `error.code`, `error.message`,
   `error.next_action`, the failed phase and the last log lines. Fix the

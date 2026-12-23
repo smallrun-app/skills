@@ -2,8 +2,9 @@
 
 ## Who is the visitor
 
-- SmallRun signs the visitor in before the request reaches the app. For a
-  new app, write no login, signup, sessions, password storage or OAuth.
+- On a private app SmallRun signs the visitor in before the request reaches
+  the app. A new app is public: there a visitor may be anonymous. For a new
+  app, write no login, signup, sessions, password storage or OAuth.
 - Headers on a signed-in request:
   - `X-SmallRun-User-Id`: stable id. Key users by it.
   - `X-SmallRun-User-Email`: verified email. It can change.
@@ -64,7 +65,8 @@
   anywhere on disk except `/tmp` and `/run`. SQLite works as is.
 - Disk per size step: 512 MB, shared by files, database and cache.
 - `database: postgres | mysql | mongodb` gives one private database:
-  `DATABASE_URL` (and `MONGODB_URL` for MongoDB). `cache: valkey` gives
+  `DATABASE_URL` (and `MONGODB_URL` for MongoDB). `mysql` is served by
+  MariaDB, and `mongodb` by FerretDB. `cache: valkey` gives
   `REDIS_URL` (64 MB, writes fail when full).
 - On a paid subscription the app is backed up once a day and the last 7
   backups are kept. Trial apps and unclaimed accounts are not backed up. If

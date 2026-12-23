@@ -13,11 +13,13 @@ The app rules in [app-rules.md](app-rules.md) and the manifest in
 2. Tell the user what is sent: "the app's files, to SmallRun, to build and
    run it". For a team or internal app without its own login, also say that
    a new app is public, recommend making it private, and wait for the
-   answer. If they say yes, call `set_visibility` right after the first
-   deploy.
+   answer, unless they already said who may open it.
 3. Call `deploy` with `app` (the name) and every file in `files`. Binary
    files go with `encoding: base64`. Each deploy replaces all files, so
-   always send the whole app.
+   always send the whole app. For a new app the user wants private, add
+   `visibility: private` to the first deploy: the app is then never public. It
+   does not change an app that exists (`visibility_differs`): use
+   `set_visibility` for that.
 4. If it returns `finished: false`, call `deployment` with its id until the
    deployment is `RUNNING` or `FAILED`.
 5. Give the user the address. On a failure read `code`, `next_action` and

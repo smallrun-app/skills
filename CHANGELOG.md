@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.6
+
+- With the MCP server, a private app is created private: `deploy` takes
+  `visibility`.
+- What to do when the claim link answers `identity_taken`, step by step.
+- The claim message gives the date the app is deleted.
+- No question about public or private when the user already said it.
+- The warning `dockerfile_ignored`, and what serves `mysql` and `mongodb`.
+
 ## 0.1.5
 
 - The warning `env_file_deployed`: the source had a `.env` file.

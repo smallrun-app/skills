@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.4
+
+- A team app the user wants private is created private, with
+  `smallrun deploy --visibility private`, so it is never public in between.
+
 ## 0.1.3
 
 - The free trial is 24 hours; the skill reads its length from the docs.

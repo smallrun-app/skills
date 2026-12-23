@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works best with a shell and internet access (the smallrun CLI). Agents without a shell can use the SmallRun MCP server at https://api.smallrun.app/mcp instead.
 metadata:
   author: smallrun
-  version: "0.1.3"
+  version: "0.1.4"
   homepage: https://www.smallrun.app
 ---
 
@@ -105,8 +105,11 @@ in the same step, unless one of these applies:
 - **A team or internal app without its own login** (anything with the
   team's data): this one is a question. Say that a new app is **public**
   from the moment it runs, recommend making it private, and **wait for the
-  answer** before you deploy. If they say yes, run
-  `smallrun visibility private` right after the first deploy (step 6).
+  answer** before you deploy. If they say yes, make the first deploy
+  `smallrun deploy --visibility private --json`: the app is then never
+  public. On an unclaimed account, tell the user that they can open it once
+  they have claimed the account (step 6). A CLI that does not know the flag is old: run the install
+  line of step 1 again.
 - **An app with a database:** SmallRun recommends size 2, which uses two
   app slots. The free trial has one, so there do not ask: deploy at size 1
   and say that size 2 is recommended with a subscription. On an account
@@ -122,8 +125,12 @@ Run it from the app's folder. `deploy`, `init` and `dev` take no `--app`;
 the commands on an existing app do, and then run from anywhere:
 
 ```bash
-smallrun deploy --json
+smallrun deploy --json                        # a new app is public
+smallrun deploy --visibility private --json   # a new app the user wants private
 ```
+
+`--visibility` is for the first deploy. It does not change an app that
+exists: when the two differ the deploy fails with `visibility_differs`.
 
 It waits until the deployment is `RUNNING` or `FAILED` (at most 30
 minutes) and exits 1 on any error.
@@ -144,7 +151,7 @@ minutes) and exits 1 on any error.
 
 | User wants | Command | Ask first? |
 |---|---|---|
-| Only invited people | `smallrun visibility private` | Yes |
+| Only invited people | `smallrun visibility private`; for a new app, `smallrun deploy --visibility private` | Yes |
 | Only coworkers on their Google Workspace domain | `smallrun visibility private`, then `smallrun protection company` (also `invited`, `company+invited`, `password`). Protection does nothing on a public app. On an unclaimed account `company` fails until the user claims it with a Google Workspace account | Yes |
 | Invite someone | `smallrun share <email>` (sends an email) | Yes |
 | See who has access | `smallrun access --json` | No |

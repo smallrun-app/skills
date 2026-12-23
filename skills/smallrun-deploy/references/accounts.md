@@ -66,8 +66,8 @@ whenever `whoami` shows `account.unclaimed: true` or a command fails with
   `smallrun login --device --json` and deploy there.
 - Until the claim nobody can sign in as the owner: on a private app only
   invited people get in, and `smallrun protection company` fails with
-  `no_company_domain`. For an app for coworkers only: deploy,
-  `smallrun visibility private`, have the user claim the account with their
+  `no_company_domain`. For an app for coworkers only:
+  `smallrun deploy --visibility private --json`, have the user claim the account with their
   Google Workspace account, then `smallrun protection company`.
 
 ## Sign in to an existing account (device flow)

@@ -15,6 +15,7 @@ those need the user's yes first.
 | `billing_required` | Trial over or payment due. | On an unclaimed account, send the claim link, not a link to pay. Otherwise tell the user, give the link in `next_action` and the date `apps_delete_at` from `smallrun limits --json`. Retry after they say it is done. |
 | `no_app_slot` | All app slots are used. | In the free trial, give the user the link to subscribe from `next_action`. With a subscription, the user adds a slot (it costs money), deletes an app they no longer need, or lowers an app's size. Do none of these without their yes. |
 | `app_limit` | The account reached its app maximum. | Tell the user. |
+| `visibility_differs` | `--visibility` is not what the existing app has; a deploy does not change it. | Deploy without the flag. Run `smallrun visibility` only if the user wants the change. |
 | `invalid_app_name` | Not lowercase letters, digits and hyphens, or over 63 characters. | Fix `name:` or the folder name. |
 | `app_name_already_taken` | Another account has this name. | Set another `name:` in `smallrun.yaml`. |
 | `invalid_manifest` | A field or value in `smallrun.yaml` is not allowed. | Fix the field the message names. |
